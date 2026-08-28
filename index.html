@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Raksha Bandhan Quest ❤️</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    width:100%;
+    min-height:100vh;
+    font-family:Arial, sans-serif;
+    background:
+        radial-gradient(circle at top,#ff6ab5 0%,transparent 35%),
+        linear-gradient(145deg,#21001d,#711452,#25001f);
+    color:white;
+    overflow-x:hidden;
+}
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    overflow:hidden;
+    opacity:.15;
+    font-size:25px;
+    word-spacing:15px;
+    line-height:80px;
+}
+
+
+/* =========================
+   PAGE SYSTEM
+========================= */
+
+.page{
+    display:none;
+    width:100%;
+    min-height:100vh;
+    padding:20px 12px;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    z-index:1;
+}
+
+.page.active{
+    display:flex;
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+    width:100%;
+    max-width:430px;
+    padding:28px 18px;
+    text-align:center;
+
+    background:rgba(255,255,255,.11);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    border-radius:25px;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.45);
+
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+}
+
+
+/* =========================
+   SISTER PHOTO
+========================= */
+
+.sister-photo{
+    width:160px;
+    height:160px;
+
+    margin:0 auto 20px;
+
+    padding:5px;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(135deg,#ff3d9b,#ffd1e7);
+
+    box-shadow:
+        0 0 30px rgba(255,80,180,.7);
+}
+
+.sister-photo img{
+    width:100%;
+    height:100%;
+
+    display:block;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:3px solid white;
+}
+
+
+/* =========================
+   TEXT
+========================= */
+
+.special{
+    font-size:12px;
+    letter-spacing:3px;
+    color:#ffd2e7;
+    margin-bottom:10px;
+}
+
+h1{
+    font-size:42px;
+    margin:10px 0;
+
+    text-shadow:
+        0 0 18px rgba(255,70,170,.8);
+}
+
+h2{
+    font-size:25px;
+    line-height:1.3;
+    color:#ffe1ef;
+    margin-bottom:20px;
+}
+
+h3{
+    font-size:22px;
+    line-height:1.4;
+    margin:20px 0;
+}
+
+p{
+    font-size:16px;
+    line-height:1.6;
+    color:#ffeaf4;
+    margin-bottom:15px;
+}
+
+
+/* =========================
+   NAME INPUT
+========================= */
+
+.name-input{
+    width:100%;
+    height:52px;
+
+    border:none;
+    outline:none;
+
+    border-radius:30px;
+
+    padding:0 18px;
+
+    margin:8px 0 15px;
+
+    text-align:center;
+
+    font-size:16px;
+
+    color:white;
+
+    background:rgba(255,255,255,.12);
+
+    border:1px solid rgba(255,255,255,.3);
+}
+
+.name-input::placeholder{
+    color:#ffd1e6;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.main-btn{
+    width:100%;
+    min-height:54px;
+
+    border:none;
+
+    border-radius:30px;
+
+    padding:12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff3d9e,
+            #ff6868
+        );
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 8px 25px rgba(255,40,150,.4);
+}
+
+.main-btn:active{
+    transform:scale(.96);
+}
+
+
+/* =========================
+   MADE BY
+========================= */
+
+.made{
+    margin-top:20px;
+    font-size:13px;
+    color:#dcaac9;
+}
+
+
+/* =========================
+   LEVEL
+========================= */
+
+.level{
+    display:inline-block;
+
+    padding:7px 15px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.12);
+
+    color:#ffd2e8;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+    letter-spacing:2px;
+
+    margin-bottom:15px;
+}
+
+
+/* =========================
+   RAKHI GRID
+========================= */
+
+.rakhi-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:10px;
+
+    margin:25px 0;
+}
+
+.rakhi-btn{
+    width:100%;
+    aspect-ratio:1;
+
+    border:1px solid rgba(255,255,255,.3);
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.10);
+
+    font-size:38px;
+
+    cursor:pointer;
+}
+
+.rakhi-btn:active{
+    transform:scale(.85);
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message{
+    min-height:25px;
+
+    color:#ffd2e8;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    margin:10px 0;
+}
+
+
+/* =========================
+   SCORE
+========================= */
+
+.score{
+    margin-top:15px;
+
+    color:#ffd8eb;
+
+    font-size:17px;
+}
+
+.score span{
+    color:white;
+    font-size:23px;
+    font-weight:bold;
+}
+
+
+/* =========================
+   QUIZ
+========================= */
+
+.answers{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.answer-btn{
+    width:100%;
+
+    min-height:52px;
+
+    padding:12px;
+
+    border-radius:15px;
+
+    border:1px solid rgba(255,255,255,.25);
+
+    background:rgba(255,255,255,.10);
+
+    color:white;
+
+    font-size:15px;
+
+    cursor:pointer;
+}
+
+.answer-btn:active{
+    transform:scale(.96);
+}
+
+.answer-btn:disabled{
+    opacity:.65;
+}
+
+
+/* =========================
+   HEART GAME
+========================= */
+
+.heart-game{
+    position:relative;
+
+    width:100%;
+
+    height:280px;
+
+    margin:20px 0;
+
+    overflow:hidden;
+
+    border-radius:20px;
+
+    background:rgba(0,0,0,.18);
+
+    border:1px dashed rgba(255,255,255,.3);
+}
+
+.moving-heart{
+    position:absolute;
+
+    left:10%;
+    top:10%;
+
+    border:none;
+
+    background:none;
+
+    font-size:55px;
+
+    cursor:pointer;
+
+    animation:
+        moveHeart 1.5s
+        infinite
+        alternate;
+}
+
+@keyframes moveHeart{
+
+    0%{
+        left:5%;
+        top:5%;
+    }
+
+    25%{
+        left:65%;
+        top:10%;
+    }
+
+    50%{
+        left:45%;
+        top:65%;
+    }
+
+    75%{
+        left:5%;
+        top:55%;
+    }
+
+    100%{
+        left:65%;
+        top:40%;
+    }
+
+}
+
+
+/* =========================
+   FINAL
+========================= */
+
+.celebrate{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.gift{
+    font-size:75px;
+
+    margin:20px;
+
+    animation:
+        shakeGift 1s
+        infinite;
+}
+
+@keyframes shakeGift{
+
+    0%,100%{
+        transform:rotate(0);
+    }
+
+    25%{
+        transform:rotate(-8deg);
+    }
+
+    75%{
+        transform:rotate(8deg);
+    }
+
+}
+
+.final-score{
+    font-size:17px;
+    color:#ffd6e8;
+    margin:15px;
+}
+
+.final-score span{
+    color:white;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.message-box{
+    padding:18px;
+
+    margin:20px 0;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.10);
+
+    color:#ffe8f3;
+
+    line-height:1.7;
+}
+
+.secret{
+    display:none;
+
+    margin-top:20px;
+
+    padding:20px;
+
+    border-radius:18px;
+
+    background:rgba(255,70,170,.25);
+
+    line-height:1.7;
+}
+
+.secret.show{
+    display:block;
+}
+
+
+/* =========================
+   SMALL PHONE
+========================= */
+
+@media(max-width:380px){
+
+    .card{
+        padding:24px 14px;
+    }
+
+    .sister-photo{
+        width:135px;
+        height:135px;
+    }
+
+    h1{
+        font-size:36px;
+    }
+
+    h2{
+        font-size:22px;
+    }
+
+    p{
+        font-size:14px;
+    }
+
+    .rakhi-btn{
+        font-size:31px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- FLOATING HEARTS -->
+
+<div class="hearts">
+
+❤️ 💖 💕 💗 💝 ❤️ 💖 💕 💗 💝
+
+</div>
+
+
+
+<!-- =========================
+     HOME
+========================= -->
+
+<section
+    id="home"
+    class="page active">
+
+    <div class="card">
+
+
+        <!-- SISTER PHOTO -->
+
+        <div class="sister-photo">
+
+            <img
+                src="./sister.jpg"
+                alt="My Sister">
+
+        </div>
+
+
+        <div class="special">
+            A SPECIAL MISSION FOR
+        </div>
+
+
+        <h1>
+            SISTER ❤️
+        </h1>
+
+
+        <h2>
+            🎀 Raksha Bandhan Quest
+        </h2>
+
+
+        <p>
+            Hey Sister! 👋
+        </p>
+
+
+        <p>
+            Pushkar has prepared a
+            special little game just for you.
+        </p>
+
+
+        <p>
+            Complete the missions and unlock
+            your Raksha Bandhan surprise! 🎁
+        </p>
+
+
+        <input
+            id="sisterName"
+            class="name-input"
+            type="text"
+            placeholder="Enter your name ❤️"
+            maxlength="20">
+
+
+        <button
+            id="startButton"
+            class="main-btn"
+            type="button">
+
+            🎮 START GAME
+
+        </button>
+
+
+        <div class="made">
+            Made with ❤️ by Pushkar
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     LEVEL 1
+========================= -->
+
+<section
+    id="level1"
+    class="page">
+
+    <div class="card">
+
+
+        <div class="level">
+            LEVEL 1
+        </div>
+
+
+        <h2>
+            🎀 Find the Rakhi
+        </h2>
+
+
+        <p>
+            One of these is the special Rakhi.
+            Can you find it? 👀
+        </p>
+
+
+        <div class="rakhi-grid">
+
+
+            <button
+                class="rakhi-btn"
+                type="button"
+                onclick="wrongRakhi()">
+
+                🌸
+
+            </button>
+
+
+            <button
+                class="rakhi-btn"
+                type="button"
+                onclick="wrongRakhi()">
+
+                🎁
+
+            </button>
+
+
+            <button
+                class="rakhi-btn"
+                type="button"
+                onclick="correctRakhi()">
+
+                🎀
+
+            </button>
+
+
+            <button
+                class="rakhi-btn"
+                type="button"
+                onclick="wrongRakhi()">
+
+                🌺
+
+            </button>
+
+
+            <button
+                class="rakhi-btn"
+                type="button"
+                onclick="wrongRakhi()">
+
+                🍫
+
+            </button>
+
+
+            <button
+                class="rakhi-btn"
+                type="button"
+                onclick="wrongRakhi()">
+
+                💎
+
+            </button>
+
+
+        </div>
+
+
+        <div
+            id="rakhiMessage"
+            class="message">
+        </div>
+
+
+        <div class="score">
+
+            ❤️ Score:
+
+            <span id="score">
+                0
+            </span>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     LEVEL 2
+========================= -->
+
+<section
+    id="level2"
+    class="page">
+
+    <div class="card">
+
+
+        <div class="level">
+            LEVEL 2
+        </div>
+
+
+        <h2>
+            🧠 Sister Quiz
+        </h2>
+
+
+        <p>
+            Let's see how well you know
+            your brother! 😎
+        </p>
+
+
+        <h3 id="question">
+            Question
+        </h3>
+
+
+        <div
+            id="answers"
+            class="answers">
+        </div>
+
+
+        <div
+            id="quizMessage"
+            class="message">
+        </div>
+
+
+        <div class="score">
+
+            ❤️ Score:
+
+            <span id="score2">
+                0
+            </span>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     LEVEL 3
+========================= -->
+
+<section
+    id="level3"
+    class="page">
+
+    <div class="card">
+
+
+        <div class="level">
+            LEVEL 3
+        </div>
+
+
+        <h2>
+            ❤️ Heart Hunt
+        </h2>
+
+
+        <p>
+            Catch 5 hearts to unlock
+            the final surprise!
+        </p>
+
+
+        <div class="heart-game">
+
+
+            <button
+                id="movingHeart"
+                class="moving-heart"
+                type="button"
+                onclick="collectHeart()">
+
+                ❤️
+
+            </button>
+
+
+        </div>
+
+
+        <div class="score">
+
+            Hearts:
+
+            <span id="heartCount">
+                0
+            </span>
+
+            / 5
+
+        </div>
+
+
+        <div
+            id="heartMessage"
+            class="message">
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     FINAL
+========================= -->
+
+<section
+    id="final"
+    class="page">
+
+    <div class="card">
+
+
+        <div class="celebrate">
+            🎉 🎊 🎉
+        </div>
+
+
+        <h1>
+            YOU WON! 🏆
+        </h1>
+
+
+        <h2>
+            Congratulations ❤️
+        </h2>
+
+
+        <div class="final-score">
+
+            ⭐ Final Score:
+
+            <span id="finalScore">
+                0
+            </span>
+
+        </div>
+
+
+        <div class="gift">
+            🎁
+        </div>
+
+
+        <h2>
+            Your Raksha Bandhan Surprise
+        </h2>
+
+
+        <div class="message-box">
+
+            Dear Sister ❤️
+
+            <br><br>
+
+            No matter how much we fight,
+            argue or annoy each other...
+
+            <br><br>
+
+            You will always be my sister,
+            and I'll always be your brother. 🥹❤️
+
+            <br><br>
+
+            Happy Raksha Bandhan! 🎀
+
+            <br><br>
+
+            Lots of love,
+
+            <br>
+
+            <b>Pushkar ❤️</b>
+
+        </div>
+
+
+        <button
+            class="main-btn"
+            type="button"
+            onclick="openSurprise()">
+
+            🎁 OPEN SURPRISE
+
+        </button>
+
+
+        <div
+            id="secret"
+            class="secret">
+
+            🥳 SURPRISE! 🥳
+
+            <br><br>
+
+            You are officially
+
+            <br>
+
+            <b>
+                THE BEST SISTER EVER! 👑❤️
+            </b>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<script>
+
+/* =========================
+   GAME VARIABLES
+========================= */
+
+let score = 0;
+
+let hearts = 0;
+
+let questionNumber = 0;
+
+
+
+/* =========================
+   START GAME
+========================= */
+
+document
+    .getElementById("startButton")
+    .addEventListener(
+        "click",
+        startGame
+    );
+
+
+function startGame(){
+
+    const name =
+        document
+        .getElementById("sisterName")
+        .value
+        .trim();
+
+
+    if(name === ""){
+
+        alert(
+            "Enter your name first, Sister ❤️"
+        );
+
+        return;
+
+    }
+
+
+    score = 0;
+
+    hearts = 0;
+
+    questionNumber = 0;
+
+
+    document
+        .getElementById("score")
+        .textContent = "0";
+
+
+    document
+        .getElementById("score2")
+        .textContent = "0";
+
+
+    showPage("level1");
+
+}
+
+
+
+/* =========================
+   ENTER KEY
+========================= */
+
+document
+    .getElementById("sisterName")
+    .addEventListener(
+        "keydown",
+        function(event){
+
+            if(event.key === "Enter"){
+
+                startGame();
+
+            }
+
+        }
+    );
+
+
+
+/* =========================
+   CHANGE PAGE
+========================= */
+
+function showPage(id){
+
+    const pages =
+        document.querySelectorAll(".page");
+
+
+    pages.forEach(
+        function(page){
+
+            page.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+
+    const selected =
+        document.getElementById(id);
+
+
+    if(selected){
+
+        selected.classList.add(
+            "active"
+        );
+
+    }
+
+
+    window.scrollTo(
+        0,
+        0
+    );
+
+}
+
+
+
+/* =========================
+   LEVEL 1
+========================= */
+
+function wrongRakhi(){
+
+    document
+        .getElementById("rakhiMessage")
+        .textContent =
+        "😂 Nope! Try another one!";
+
+}
+
+
+function correctRakhi(){
+
+    score += 10;
+
+
+    document
+        .getElementById("score")
+        .textContent =
+        score;
+
+
+    document
+        .getElementById("rakhiMessage")
+        .textContent =
+        "🎉 You found the special Rakhi!";
+
+
+    setTimeout(
+        function(){
+
+            showPage("level2");
+
+            loadQuestion();
+
+        },
+        900
+    );
+
+}
+
+
+
+/* =========================
+   FUNNY QUESTIONS
+========================= */
+
+const questions = [
+
+    {
+        question:
+        "😂 Who annoys Pushkar the most?",
+
+        answers:[
+            "Sister 😈",
+            "The neighbour",
+            "The dog 🐶",
+            "Nobody"
+        ],
+
+        correct:0
+    },
+
+
+    {
+        question:
+        "🍫 Who deserves the last chocolate?",
+
+        answers:[
+            "Sister ❤️",
+            "Pushkar 😎",
+            "Both",
+            "Nobody"
+        ],
+
+        correct:0
+    },
+
+
+    {
+        question:
+        "😈 Who starts most of the fights?",
+
+        answers:[
+            "Pushkar",
+            "Sister",
+            "Both 😂",
+            "Nobody"
+        ],
+
+        correct:2
+    },
+
+
+    {
+        question:
+        "🎮 Who is the bigger gamer?",
+
+        answers:[
+            "Pushkar 😎",
+            "Sister",
+            "Both",
+            "Neither"
+        ],
+
+        correct:0
+    },
+
+
+    {
+        question:
+        "❤️ Who loves the other more?",
+
+        answers:[
+            "Pushkar",
+            "Sister",
+            "Both ❤️",
+            "Secret 🤫"
+        ],
+
+        correct:2
+    }
+
+];
+
+
+
+/* =========================
+   LOAD QUESTION
+========================= */
+
+function loadQuestion(){
+
+    const q =
+        questions[questionNumber];
+
+
+    document
+        .getElementById("question")
+        .textContent =
+        q.question;
+
+
+    const answers =
+        document
+        .getElementById("answers");
+
+
+    answers.innerHTML = "";
+
+
+    q.answers.forEach(
+        function(answer,index){
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+
+            button.type = "button";
+
+            button.className =
+                "answer-btn";
+
+
+            button.textContent =
+                answer;
+
+
+            button.onclick =
+                function(){
+
+                    answerQuestion(
+                        index
+                    );
+
+                };
+
+
+            answers.appendChild(
+                button
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================
+   ANSWER QUESTION
+========================= */
+
+function answerQuestion(index){
+
+    const q =
+        questions[questionNumber];
+
+
+    const message =
+        document
+        .getElementById(
+            "quizMessage"
+        );
+
+
+    if(index === q.correct){
+
+        score += 10;
+
+        message.textContent =
+            "✅ Correct! ❤️";
+
+    }
+    else{
+
+        message.textContent =
+            "😂 Wrong! Nice try!";
+
+    }
+
+
+    document
+        .getElementById("score2")
+        .textContent =
+        score;
+
+
+    document
+        .querySelectorAll(
+            "#answers button"
+        )
+        .forEach(
+            function(button){
+
+                button.disabled = true;
+
+            }
+        );
+
+
+    questionNumber++;
+
+
+    setTimeout(
+        function(){
+
+            if(
+                questionNumber <
+                questions.length
+            ){
+
+                loadQuestion();
+
+                message.textContent = "";
+
+            }
+            else{
+
+                startHeartLevel();
+
+            }
+
+        },
+        900
+    );
+
+}
+
+
+
+/* =========================
+   LEVEL 3
+========================= */
+
+function startHeartLevel(){
+
+    hearts = 0;
+
+
+    document
+        .getElementById(
+            "heartCount"
+        )
+        .textContent =
+        "0";
+
+
+    document
+        .getElementById(
+            "heartMessage"
+        )
+        .textContent =
+        "Catch 5 hearts! ❤️";
+
+
+    document
+        .getElementById(
+            "movingHeart"
+        )
+        .style.display =
+        "block";
+
+
+    showPage("level3");
+
+}
+
+
+
+/* =========================
+   COLLECT HEART
+========================= */
+
+function collectHeart(){
+
+    if(hearts >= 5){
+
+        return;
+
+    }
+
+
+    hearts++;
+
+    score += 5;
+
+
+    document
+        .getElementById(
+            "heartCount"
+        )
+        .textContent =
+        hearts;
+
+
+    if(hearts < 5){
+
+        document
+            .getElementById(
+                "heartMessage"
+            )
+            .textContent =
+            "❤️ Got one! " +
+            (5 - hearts) +
+            " more!";
